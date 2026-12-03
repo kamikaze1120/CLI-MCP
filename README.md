@@ -492,6 +492,7 @@ Thank you to everyone who has improved CLI MCP Gateway:
 | Contributor | Contribution |
 |---|---|
 | [@nidagithub123](https://github.com/nidagithub123) | Optional sandbox CPU, memory and PID limits ([#15](https://github.com/kamikaze1120/CLI-MCP/pull/15)) |
+| [@jwalith4418-Mj](https://github.com/jwalith4418-Mj) | `cli-mcp --version` with a safe fallback when package metadata is missing ([#11](https://github.com/kamikaze1120/CLI-MCP/pull/11)) |
 
 ---
 
