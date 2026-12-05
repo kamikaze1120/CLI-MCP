@@ -1,20 +1,17 @@
-<p align="center">
-  <img src="./.github/readme/hero.svg" width="100%" alt="CLI-MCP: a sandboxed terminal for any MCP client">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./.github/readme/spec-dark.svg">
+  <img src="./.github/readme/spec-light.svg" width="100%" alt="CLI-MCP spec sheet: a sandboxed command line for any MCP client. stdio and streamable HTTP, Docker sandbox, 5 tools and 50+ CLIs, allowlist and blocklist policy, MIT license.">
+</picture>
+
+<p>
+  <a href="https://github.com/kamikaze1120/CLI-MCP/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/kamikaze1120/CLI-MCP/ci.yml?branch=main&amp;style=flat-square&amp;label=ci&amp;labelColor=1b2023&amp;color=1f9e74" alt="CI"></a>
+  <a href="https://github.com/kamikaze1120/CLI-MCP/pkgs/container/cli-mcp-tools"><img src="https://img.shields.io/badge/image-ghcr.io%2Fcli--mcp--tools-5f6b70?style=flat-square&amp;labelColor=1b2023" alt="Container image"></a>
+  <a href="pyproject.toml"><img src="https://img.shields.io/badge/python-3.10%2B-5f6b70?style=flat-square&amp;labelColor=1b2023" alt="Python 3.10+"></a>
+  <a href="https://docker.com"><img src="https://img.shields.io/badge/requires-docker-5f6b70?style=flat-square&amp;labelColor=1b2023" alt="Requires Docker"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-5f6b70?style=flat-square&amp;labelColor=1b2023" alt="License: MIT"></a>
 </p>
 
-<p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&amp;weight=600&amp;size=18&amp;duration=2600&amp;pause=700&amp;color=F4C65A&amp;center=true&amp;vCenter=true&amp;width=850&amp;height=42&amp;lines=Runs+50%2B+CLI+tools+in+a+Docker+sandbox.;Works+with+Claude+Code%2C+Claude+Desktop+and+Cursor.;Allowlist+and+blocklist+security+policies." alt="Typing summary of CLI-MCP">
-</p>
-
-<p align="center">
-  <a href="https://github.com/kamikaze1120/CLI-MCP/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/kamikaze1120/CLI-MCP/ci.yml?branch=main&amp;style=for-the-badge&amp;labelColor=15103A&amp;label=CI" alt="CI"></a>
-  <a href="https://github.com/kamikaze1120/CLI-MCP/pkgs/container/cli-mcp-tools"><img src="https://img.shields.io/badge/ghcr.io-cli--mcp--tools-2496ED?style=for-the-badge&amp;labelColor=15103A&amp;logo=docker&amp;logoColor=white" alt="Image"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-F4C65A?style=for-the-badge&amp;labelColor=15103A" alt="License: MIT"></a>
-  <a href="pyproject.toml"><img src="https://img.shields.io/badge/python-3.10+-BD3CFF?style=for-the-badge&amp;labelColor=15103A&amp;logo=python&amp;logoColor=white" alt="Python 3.10+"></a>
-  <a href="https://docker.com"><img src="https://img.shields.io/badge/docker-required-2496ED?style=for-the-badge&amp;labelColor=15103A&amp;logo=docker&amp;logoColor=white" alt="Docker"></a>
-</p>
-
-<p align="center"><b>The universal CLI gateway for AI assistants. 5 tools. 50+ CLIs. 1 Docker container.</b></p>
+**One MCP server, five tools, fifty-plus CLIs, one isolated container.**
 
 CLI MCP Gateway is a [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server that gives AI assistants like Claude Desktop, Claude Code, and Cursor the ability to execute **any CLI command** inside an isolated Docker container.
 
@@ -43,7 +40,7 @@ Claude: *runs `docker exec app df -h`* → "You have 12GB free."
 
 ---
 
-## Why CLI MCP Gateway?
+## 01 · Why CLI MCP Gateway?
 
 ### For Developers
 
@@ -76,7 +73,7 @@ Claude: *runs `docker exec app df -h`* → "You have 12GB free."
 
 ---
 
-## Features
+## 02 · Features
 
 | Capability | Detail |
 |---|---|
@@ -91,39 +88,16 @@ Claude: *runs `docker exec app df -h`* → "You have 12GB free."
 
 ---
 
-## 🏗️ Architecture
+## 03 · Architecture
 
-```
-┌─────────────────────────────────────────────────────────┐
-│  MCP Host (Claude Desktop / Claude Code / Cursor)       │
-│    (stdio for local, HTTP for remote)                   │
-└──────────────────────┬──────────────────────────────────┘
-                       │ JSON-RPC 2.0
-┌──────────────────────▼──────────────────────────────────┐
-│              CLI MCP Gateway (Python FastMCP)           │
-│                                                         │
-│  Tools:  run_cli()  list_tools()  sandbox_info()        │
-│          reset_sandbox()  run_script()                  │
-│                                                         │
-│  Config: cli-mcp.yaml  |  ENV vars                      │
-└──────────────────────┬──────────────────────────────────┘
-                       │ docker exec
-┌──────────────────────▼──────────────────────────────────┐
-│  Persistent Docker Container (cli-mcp-sandbox)           │
-│  ┌────────────────────────────────────────────────────┐  │
-│  │  ghcr.io/kamikaze1120/cli-mcp-tools                │  │
-│  │  • git, node/npm, python3, go, rust, java          │  │
-│  │  • aws-cli, gcloud, gh, docker-cli                 │  │
-│  │  • curl, jq, ripgrep, fd, yq, tmux, vim...         │  │
-│  │  • workspace: /workspace ↔ host CWD                │  │
-│  │  • Docker socket: not mounted (opt-in only)        │  │
-│  └────────────────────────────────────────────────────┘  │
-└──────────────────────────────────────────────────────────┘
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./.github/readme/architecture-dark.svg">
+  <img src="./.github/readme/architecture-light.svg" width="100%" alt="Architecture: your MCP client talks JSON-RPC over stdio or HTTP to the CLI-MCP gateway (run_cli, run_script, list_tools, sandbox_info, reset_sandbox), which runs commands with docker exec inside a persistent sandbox container that mounts only your project.">
+</picture>
 
 ---
 
-## Quick Start
+## 04 · Quick Start
 
 **Prerequisites**: Docker (Desktop or Engine) running, and [uv](https://docs.astral.sh/uv/) *or* Python 3.10+ with pip.
 
@@ -192,7 +166,7 @@ If you installed with pip, the command is simply `cli-mcp` in all three clients.
 
 ---
 
-## 🔧 Configuration
+## 05 · Configuration
 
 CLI MCP Gateway is configured via a YAML file. It looks for these files in order:
 
@@ -252,7 +226,7 @@ startup when running with the HTTP transport (see [Remote Deployment](#-remote-d
 
 ---
 
-## 🛠️ Tools Reference
+## 06 · Tools Reference
 
 ### `run_cli`
 
@@ -298,7 +272,7 @@ Execute a short script inline without creating a file.
 
 ---
 
-## 🛡️ Security
+## 07 · Security
 
 CLI MCP Gateway runs every command inside an isolated Docker container, providing strong isolation from your host system.
 
@@ -363,7 +337,7 @@ For additional security in production:
 
 ---
 
-## 🌐 Remote Deployment
+## 08 · Remote Deployment
 
 CLI MCP Gateway can run as an HTTP server for team access or integration with remote workflows.
 
@@ -409,7 +383,7 @@ docker run -d \
 
 ---
 
-## 💡 Use Cases
+## 09 · Use Cases
 
 ### Development assistant
 Let Claude run git commands, install npm packages, run tests, and format code — all through natural language.
@@ -428,7 +402,7 @@ Try out CLI tools, test commands, and explore APIs in a safe, isolated environme
 
 ---
 
-## ❓ FAQ
+## 10 · FAQ
 
 ### Why Docker instead of running commands directly?
 
@@ -452,7 +426,7 @@ Run `docker pull ghcr.io/kamikaze1120/cli-mcp-tools:latest` (or `cli-mcp --build
 
 ---
 
-## 📦 Project Structure
+## 11 · Project Structure
 
 ```
 CLI-MCP/
@@ -471,7 +445,7 @@ CLI-MCP/
 
 ---
 
-## 🤝 Contributing
+## 12 · Contributing
 
 Contributions are welcome! Here's how to get started:
 
@@ -485,7 +459,7 @@ Please ensure your code passes linting (`ruff check`) and all tests.
 
 Looking for a place to start? Check the [good first issues](https://github.com/kamikaze1120/CLI-MCP/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
 
-### 🙌 Contributors
+### Contributors
 
 Thank you to everyone who has improved CLI MCP Gateway:
 
@@ -496,7 +470,7 @@ Thank you to everyone who has improved CLI MCP Gateway:
 
 ---
 
-## 📄 License
+## 13 · License
 
 [MIT](LICENSE) — Free to use, modify, and distribute. Commercial use is permitted.
 
